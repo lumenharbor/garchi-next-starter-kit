@@ -32,7 +32,8 @@ export default function FeatureCard({
     : undefined;
 
   const html = sanitizeHtml(description, {
-    allowedTags: ["p", "br", "strong", "em", "a", "span"],
+    // When the whole card is a link, its text can't have links of its own.
+    allowedTags: ["p", "br", "strong", "em", "span", ...(link_url ? [] : ["a"])],
     allowedAttributes: { a: ["href", "target", "rel"], "*": ["class"] },
   });
 
