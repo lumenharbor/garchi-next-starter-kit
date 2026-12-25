@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { Metadata } from "next";
 import { garchi } from "./garchi";
 import { notFound } from "next/navigation";
@@ -35,7 +36,8 @@ export async function getPageMetaData(slug: string, previewToken?: PreviewToken)
   };
 }
 
-export async function getPage(slug: string, previewToken?: PreviewToken) {
+// The page and its metadata both need this, so "cache" fetches it once per request.
+export const getPage = cache(async (slug: string, previewToken?: PreviewToken) => {
   try {
     return await garchi.headless.getPage({
       slug,
@@ -52,4 +54,4 @@ export async function getPage(slug: string, previewToken?: PreviewToken) {
 
     throw new Error(`Garchi API error: ${message ?? "unknown error"}`);
   }
-}
+});
