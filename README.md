@@ -10,7 +10,7 @@ an existing one.
 
 ## Requirements
 
-- Node.js 20+
+- Node.js 22.12+
 - A free Garchi account — [sign up](https://garchi.co.uk)
 
 ## Quick start
@@ -21,7 +21,8 @@ cd garchi-next-starter-kit
 npm install
 ```
 
-Add your Garchi credentials to `.env.local`:
+`npm install` creates `.env.local` from `.env.example`. Add your Garchi
+credentials to it:
 
 ```env
 GARCHI_API_URL=https://garchi.co.uk/api/v2
@@ -34,11 +35,24 @@ Your API key is in the Garchi CMS dashboard under Settings → API Keys.
 These are server-side variables — no `NEXT_PUBLIC_` prefix. Content is fetched
 in server components, so the key never reaches the browser.
 
+To preview drafts on a production site, also set `GARCHI_PREVIEW_TOKEN` (from
+Space Settings) and add `?preview_token=YOUR_TOKEN` to the page address. With no
+token set, production only shows published content. `npm run dev` always shows
+drafts.
+
 ```bash
 npm run dev
 ```
 
-Visit `http://localhost:3000` to see the example page rendering live content.
+Visit `http://localhost:3000` to see your home page from Garchi, or `/about` for
+the example page in this kit.
+
+To run it in production:
+
+```bash
+npm run build
+npm run start
+```
 
 ## Let an agent build the content
 
@@ -58,9 +72,9 @@ Add the server to your MCP client (Claude Desktop, Claude Code, Cursor):
 }
 ```
 
-Then try: *"Run prerequisites for my Garchi space, then create an about page
-with a hero and three feature sections."* Refresh your Next.js app and it's
-there.
+Then try: *"Run prerequisites for my Garchi space, then create a services
+page with a hero and three feature sections."* Then open `/services` in your
+Next.js app and it's there.
 
 ## Links
 
@@ -71,4 +85,4 @@ there.
 
 ## Licence
 
-MIT
+[MIT](LICENSE)
