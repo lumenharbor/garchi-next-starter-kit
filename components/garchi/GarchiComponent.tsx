@@ -21,7 +21,7 @@ export default function GarchiComponent({ section }: Props) {
         return ErrorComponent
     }))
     
-    const componentProps = section?.children ? {
+    const componentProps = section?.children?.length ? {
         ...section.props,
         subsections: section.children
     } : section.props
